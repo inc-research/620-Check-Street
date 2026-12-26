@@ -1,0 +1,266 @@
+{
+ "about": "A research paper on the insurance inside options-based ETFs: how often it pays, what it costs, and what changes when the fund is held to the end of its term.",
+ "topics": [
+  "buffer ETFs",
+  "option pricing",
+  "insurance",
+  "market history"
+ ],
+ "facts": [
+  {
+   "label": "Version",
+   "value": "1.0, 26 December 2026"
+  },
+  {
+   "label": "Market history",
+   "value": "24,864 trading days from 1927"
+  },
+  {
+   "label": "Contracts read",
+   "value": "37, from SEC filings"
+  },
+  {
+   "label": "Funds",
+   "value": "31"
+  },
+  {
+   "label": "Peer review",
+   "value": "None yet"
+  }
+ ],
+ "files": [
+  {
+   "path": "README.md",
+   "kind": "document",
+   "title": "Abstract and findings",
+   "summary": "Start here",
+   "size": "540 words"
+  },
+  {
+   "path": "1-introduction.md",
+   "kind": "document",
+   "title": "1. Introduction",
+   "summary": "The question, and where the bond comparison holds",
+   "size": "330 words"
+  },
+  {
+   "path": "2-the-funds.md",
+   "kind": "document",
+   "title": "2. The funds and their terms",
+   "summary": "Which funds have an end date, and which never do",
+   "size": "360 words"
+  },
+  {
+   "path": "3-methods.md",
+   "kind": "document",
+   "title": "3. Methods",
+   "summary": "Earlier work, the pricing model, and its test against filed caps",
+   "size": "710 words"
+  },
+  {
+   "path": "4-when-it-pays.md",
+   "kind": "document",
+   "title": "4. When the insurance pays",
+   "summary": "How often since 1928, and what set it off",
+   "size": "360 words"
+  },
+  {
+   "path": "5-what-it-costs.md",
+   "kind": "document",
+   "title": "5. What the insurance costs",
+   "summary": "Premiums against claims, and today’s price",
+   "size": "360 words"
+  },
+  {
+   "path": "6-holding-to-term.md",
+   "kind": "document",
+   "title": "6. Holding to term",
+   "summary": "Matured contracts, early prices and ladders",
+   "size": "510 words"
+  },
+  {
+   "path": "7-discussion.md",
+   "kind": "document",
+   "title": "7. Discussion",
+   "summary": "The plain alternative, limits and conclusion",
+   "size": "430 words"
+  },
+  {
+   "path": "8-references.md",
+   "kind": "document",
+   "title": "8. References",
+   "summary": "Papers and data sources",
+   "size": "340 words"
+  },
+  {
+   "path": "appendix/a-price-list.md",
+   "kind": "document",
+   "title": "A. Price list",
+   "summary": "What each fund’s cover is worth today",
+   "size": "200 words"
+  },
+  {
+   "path": "appendix/b-contracts.md",
+   "kind": "document",
+   "title": "B. The filed contracts",
+   "summary": "Every outcome period and how it ended",
+   "size": "60 words"
+  },
+  {
+   "path": "appendix/c-reproducing.md",
+   "kind": "document",
+   "title": "C. Reproducing this paper",
+   "summary": "How to run it, and what will not match",
+   "size": "120 words"
+  },
+  {
+   "path": "data/contracts.csv",
+   "kind": "data",
+   "title": "Filed contracts",
+   "summary": "Dates, bands, caps, outcomes and filing links",
+   "size": "7 KB"
+  },
+  {
+   "path": "data/price_list.csv",
+   "kind": "data",
+   "title": "Price list",
+   "summary": "Each fund’s band, price and claim record",
+   "size": "7 KB"
+  },
+  {
+   "path": "data/episodes.csv",
+   "kind": "data",
+   "title": "Episodes",
+   "summary": "Each group of terms that ended down more than 10%",
+   "size": "1 KB"
+  },
+  {
+   "path": "data/terms_12_months.csv",
+   "kind": "data",
+   "title": "One-year terms",
+   "summary": "Premium and claim for six buffers, monthly since 1990",
+   "size": "57 KB"
+  },
+  {
+   "path": "data/terms_3_months.csv",
+   "kind": "data",
+   "title": "Three-month terms",
+   "summary": "Premium and claim for six buffers, monthly since 1990",
+   "size": "58 KB"
+  },
+  {
+   "path": "data/every_12_month_term_since_1928.csv",
+   "kind": "data",
+   "title": "Every one-year term",
+   "summary": "Index return and lowest point, since 1928",
+   "size": "48 KB"
+  },
+  {
+   "path": "data/ladder_first_10.csv",
+   "kind": "data",
+   "title": "Ladder, first 10%",
+   "summary": "Simulated ladder against a single contract",
+   "size": "19 KB"
+  },
+  {
+   "path": "data/ladder_5_to_30.csv",
+   "kind": "data",
+   "title": "Ladder, 5% to 30%",
+   "summary": "Simulated ladder against a single contract",
+   "size": "19 KB"
+  },
+  {
+   "path": "data/ladder_all_losses.csv",
+   "kind": "data",
+   "title": "Ladder, full buffer",
+   "summary": "Simulated ladder against a single contract",
+   "size": "19 KB"
+  },
+  {
+   "path": "figures/1-every-12-month-term.svg",
+   "kind": "figure",
+   "title": "Figure 1",
+   "summary": "The S&P 500 over every 12-month term since 1928",
+   "size": "222 KB"
+  },
+  {
+   "path": "figures/2-premiums-and-claims.svg",
+   "kind": "figure",
+   "title": "Figure 2",
+   "summary": "Average premium and claim for six buffers since 1990",
+   "size": "53 KB"
+  },
+  {
+   "path": "figures/3-filed-and-model-caps.svg",
+   "kind": "figure",
+   "title": "Figure 3",
+   "summary": "Filed caps against model caps",
+   "size": "54 KB"
+  },
+  {
+   "path": "figures/4-one-term.svg",
+   "kind": "figure",
+   "title": "Figure 4",
+   "summary": "FHDG and SPY through one three-month term",
+   "size": "52 KB"
+  },
+  {
+   "path": "figures/5-ladder-and-term.svg",
+   "kind": "figure",
+   "title": "Figure 5",
+   "summary": "Ladder and single contract in years the index fell",
+   "size": "56 KB"
+  }
+ ],
+ "revisions": [
+  {
+   "version": "1.0",
+   "date": "2026-12-26",
+   "title": "First version",
+   "changes": [
+    "The site becomes a research paper. The monthly fund reports move under their own tab and are otherwise unchanged.",
+    "Reads the terms of all 31 funds and the caps of seven of them from SEC filings.",
+    "Prices six buffers in every month since 1990 and compares each premium with its claim.",
+    "Finds that ladders absorb about as much on average as a single contract held to term, which we did not expect."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "title": "Would market option quotes give the same prices?",
+   "label": "data",
+   "body": "Prices here come from volatility indexes and two settings fitted to filed caps. Quotes for the actual strikes would remove both steps.",
+   "settles": "Historical S&P 500 option quotes by strike and date, from a licensed source such as OptionMetrics through a university library."
+  },
+  {
+   "title": "Do the fitted settings hold before 2024?",
+   "label": "method",
+   "body": "The settings are fitted to caps for contracts from July 2024 onwards and applied back to 1990. Buffer ETFs have filed caps since 2018, so a longer test is possible.",
+   "settles": "Extracting the filed caps of the oldest buffer series for 2018 to 2024, which span the 2020 crash and the 2022 decline."
+  },
+  {
+   "title": "What is the cover worth on other indexes?",
+   "label": "scope",
+   "body": "Funds on the Nasdaq-100, smaller US companies and overseas stocks are listed but not priced.",
+   "settles": "Volatility indexes for those markets, with the settings refitted to those funds’ caps."
+  },
+  {
+   "title": "How much is tax deferral worth?",
+   "label": "scope",
+   "body": "A buffer ETF may defer gains that a mix of stocks and bills would realise. That would narrow the gap found in section 7.",
+   "settles": "An after-tax comparison at stated tax rates and holding periods."
+  },
+  {
+   "title": "Do holders in fact stay to term?",
+   "label": "data",
+   "body": "The case for holding to term matters only if people do it. Monthly fund flows around falls would show whether holders leave early.",
+   "settles": "Daily shares outstanding for the single-date funds, read against how much of the term remained."
+  },
+  {
+   "title": "What bands do PSFF and HOLA cover?",
+   "label": "data",
+   "body": "Neither filing we read states the band in numbers.",
+   "settles": "Working it out from the option strikes in their published holdings."
+  }
+ ]
+}

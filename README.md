@@ -1,4 +1,32 @@
-# Third Floor
+# 620 Check Street
+
+**What is the insurance inside a buffer ETF worth, if you hold it to the end of
+its term?**
+
+This repository is a research paper. The paper is in [`paper/`](paper/README.md),
+the analysis behind it is in [`research/hold_to_term/`](research/hold_to_term/),
+and the site presents both the way a code repository is presented, with documents
+where the code would be.
+
+| | |
+|---|---|
+| Read the paper | [`paper/README.md`](paper/README.md) |
+| Look up a fund | [`paper/appendix/a-price-list.md`](paper/appendix/a-price-list.md) |
+| Rerun it | [`paper/appendix/c-reproducing.md`](paper/appendix/c-reproducing.md) |
+| Why it is built this way | 3F D-27 in [`DECISIONS.md`](DECISIONS.md) |
+
+To change the text, edit `research/hold_to_term/templates/` and run
+`npm run build:paper`. `paper/` is generated, and `npm run check:paper` fails if it
+is out of date. The file list, open questions and revision list are in
+`research/hold_to_term/meta.json`.
+
+The paper reports past frequencies and model prices. It is not advice and makes no
+forecast.
+
+## The monthly fund reports
+
+These came first, under the name Third Floor, and sit under the site's Fund reports
+tab.
 
 What happened to money held in funds that use options, and how much of the market
 they actually carried.
@@ -117,8 +145,11 @@ npm run validate:data  # every committed snapshot
 npm run validate:reports # every report, and that it matches its snapshot
 npm run check:registry # the registry's reader-facing prose passes the lint
 npm run check:observer # OBSERVER/ matches the archive
+npm run check:paper    # paper/ matches its results and templates
+python3 -m unittest discover research/hold_to_term/test   # needs numpy, pandas, scipy
 npm run validate:observer # conformance, then replication from the folder alone
 npm run build --workspace @third-floor/web
+cp -R paper data packages/web/dist/   # the page reads these beside it
 node packages/web/serve.mjs
 ```
 

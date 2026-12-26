@@ -28,13 +28,14 @@ import {
   type Snapshot,
   GAIN_EXPOSURE,
 } from './shim.ts';
-import { SELECTED_REPORTS, SUPERSEDED_REPORTS, findFund, loadFees, loadIndex, loadRates, loadReport, loadSnapshot, loadStudy, state } from './state.ts';
+import { SELECTED_REPORTS, SUPERSEDED_REPORTS, findFund, loadFees, loadIndex, loadRates, loadReport, loadSnapshot, loadPaperFile, loadPaperIndex, loadStudy, state } from './state.ts';
 import { renderGainExposure } from './views/study/gainExposure.ts';
 import { fill } from './views/report.ts';
 import { renderFunds } from './views/funds.ts';
 import { renderReport } from './views/report.ts';
 import { renderHistory } from './views/history.ts';
 import { renderCompare } from './views/compare.ts';
+import { renderDocument, renderHome, renderQuestions, renderRevisions, renderTabs, type Tab } from './views/paper/repo.ts';
 import { renderNotTracked, renderTooNew } from './views/states.ts';
 
 function app(): HTMLElement | null {
@@ -80,6 +81,8 @@ interface Route {
 }
 
 /**
+ * The fund pages. The paper's own addresses are read first, by `paperRoute`.
+ *
  * `#/TICKER`, `#/TICKER/YYYY-MM`, `#/TICKER/YYYY-MM/vs/6mo`, or
  * `#/TICKER/YYYY-MM/with/OTHER[/over/12mo]`.
  *
@@ -104,7 +107,7 @@ function parseHash(): Route {
 
 function goto(ticker: string | null, month?: string | null, lookback?: Lookback | null): void {
   if (!ticker) {
-    location.hash = '';
+    location.hash = '#/funds';
     return;
   }
   if (month && lookback) {
@@ -153,13 +156,73 @@ async function renderSelected(id: string): Promise<void> {
   }
 }
 
+type PaperRoute =
+  | { view: 'home' | 'revisions' | 'questions' }
+  | { view: 'file'; path: string; anchor: string | null; source: boolean };
+
+/** The paper's addresses (3F D-27). Null means the address belongs to a fund page. */
+function paperRoute(): PaperRoute | null {
+  const raw = location.hash.replace(/^#\/?/, '');
+  if (!raw) return { view: 'home' };
+  if (raw === 'revisions' || raw === 'questions') return { view: raw };
+  const m = /^(paper|source)\/([^~]+)(?:~(.+))?$/.exec(raw);
+  return m ? { view: 'file', path: m[2]!, anchor: m[3] ? decodeURIComponent(m[3]) : null, source: m[1] === 'source' } : null;
+}
+
+async function showTabs(active: Tab): Promise<void> {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  const index = await loadPaperIndex().catch(() => null);
+  clear(nav);
+  nav.appendChild(renderTabs(active, index?.questions.length ?? null));
+}
+
+async function renderPaper(route: PaperRoute): Promise<void> {
+  try {
+    const index = await loadPaperIndex();
+    if (route.view === 'revisions') show(renderRevisions(index));
+    else if (route.view === 'questions') show(renderQuestions(index));
+    else {
+      const wanted = route.view === 'file' ? route : null;
+      const path = wanted ? wanted.path : 'README.md';
+      const file = index.files.find((f) => f.path === path);
+      if (!file) {
+        show(message(`There is no file called ${path} in the paper.`, 'Open the Paper tab for the list of files.'));
+        return;
+      }
+      const text = await loadPaperFile(file);
+      if (!wanted) show(renderHome(index, text));
+      else {
+        show(renderDocument({ index, file, text, source: wanted.source }));
+        const target = wanted.anchor ? document.getElementById(wanted.anchor) : null;
+        if (target) {
+          target.scrollIntoView();
+          return;
+        }
+      }
+    }
+    window.scrollTo(0, 0);
+  } catch (e) {
+    show(message((e as Error).message, 'Try reloading the page.'));
+  }
+}
+
 async function renderRoute(): Promise<void> {
+  const paper = paperRoute();
+  void showTabs(!paper ? 'funds' : paper.view === 'revisions' || paper.view === 'questions' ? paper.view : 'paper');
+  if (paper) {
+    await renderPaper(paper);
+    return;
+  }
+
   const selected = selectedId();
   if (selected) {
     await renderSelected(selected);
     return;
   }
-  const { ticker, month, lookback, other, horizon } = parseHash();
+  const parsed = parseHash();
+  const { month, lookback, other, horizon } = parsed;
+  const ticker = parsed.ticker === 'FUNDS' ? null : parsed.ticker;
 
   let index;
   try {

@@ -29,6 +29,8 @@
     "build:observer": "npm run build && python3 scripts/build_observer.py",
     "check:observer": "python3 scripts/build_observer.py --check",
     "validate:observer": "python3 scripts/validate_observer.py OBSERVER/ --quiet && python3 OBSERVER/references/replicate.py",
+    "build:paper": "python3 research/hold_to_term/build_paper.py",
+    "check:paper": "python3 research/hold_to_term/build_paper.py --check",
     "validate:studies": "node scripts/validate-studies.mjs",
     "check:studies": "python3 analysis/gain_exposure_2026-11-23/export.py --check"
   },

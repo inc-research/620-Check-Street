@@ -939,6 +939,47 @@ its document returns under its own id and the forward is removed.
 
 ---
 
+## 3F D-27 · The site becomes a research paper on holding to term
+
+**Decided:** the front of the site is a research paper that treats each buffer as
+insurance with a start date, an end date and a claim. It estimates how often the
+cover has paid, prices it, and compares the two. The monthly reports, the archives
+and the selected reports are kept whole and move under a Fund reports tab.
+
+**Why.** The owner relayed a registered investment adviser's point: these funds are
+built to be held until their duration, as a bond is. The monthly reports measure
+daily movement, and the contract makes no promise about daily movement.
+
+**What this amends.** The scope boundary said the site is not a research instrument
+and carries no measure of uncertainty beyond the thin-data flag. For the paper only,
+both are lifted: it gives 90% ranges and historical frequencies. It still gives no
+advice, grade or forecast, and fund pages keep the old boundary. The paper's text is
+outside the banned-word lint, because "insurance" and "protection" are its subject.
+
+**How prices are made.** A Black-Scholes-Merton put spread, with volatility from the
+VIX family and two settings, a level ratio and a slope across strikes. The settings
+are fitted to 37 caps the funds filed with the SEC. Fitted to the 21 contracts that
+began before 2026, they predict the 16 that began in 2026 with an average miss of
+0.32 points. The weak spot is applying them back to 1990, and the paper says so.
+
+**What it found that cuts against the premise.** Fifteen of the 31 funds are ladders,
+with no day on which the stated terms cover the whole fund. A plain mix of stocks and
+bills beat the first-10% buffer after fees. Both are in the main findings.
+
+**Numbers are never typed.** `study.py` writes `results.json`; `build_paper.py` fills
+the templates from it; `--check` runs in CI. Prices are fetched to an uncommitted
+cache, because republishing them is not ours to do. The checks run without it.
+
+**The page looks like a repository.** Files, a README, source view, open questions and
+revisions, with documents in place of code. It reads `paper/index.json` and the files
+that lists, same-origin, so 3F D-02 holds. Links out of the paper are ordinary links
+that the reader chooses to follow.
+
+*Reverses if:* a licensed set of option quotes shows the fitted settings are wrong for
+earlier decades, in which case sections 3 and 5 are redone and the revision list says so.
+
+---
+
 ## Open
 
 | # | Question | Blocking |
@@ -948,7 +989,7 @@ its document returns under its own id and the forward is removed.
 | ~~3F-O-03~~ | ~~Which archived column Lens B compares against.~~ **Closed:** matched to the lookback, so the two windows are disjoint. See 3F D-13. | — |
 | ~~3F-O-04~~ | ~~The wording shown for a ticker outside the tracked set.~~ **Closed:** a distinct view from the too-new one, because they are different facts. | — |
 | ~~3F-O-05~~ | ~~Whether FGSI wants its own income-overlay caveat.~~ **Closed: no.** The caveat's premise is that writing calls for income compresses upside participation. FGSI's readings say the opposite — its up-participation runs *above* its down-participation in both months it has (+0.05 and +0.06), putting it on the un-compressed side of a set whose most compressed member sits at −0.13. A caveat asserting something the archive does not show is the failure mode this app exists to check for. What FGSI actually needed was the thing every fund with an inexact anchor needs, and that is 3F D-15. | — |
-| 3F-O-07 | Whether the outcome-period caveat is true of these funds. It says a reading reflects where a fund sits in its current stretch as much as how it behaves in general. That premise has never been tested, and most of this set is laddered, which would dilute it. Testable on the dated rungs (MAXJ, SMAX, DMAX, MMAX) against their reset months. | No |
+| 3F-O-07 | Whether the outcome-period caveat is true of these funds. It says a reading reflects where a fund sits in its current stretch as much as how it behaves in general. That premise has never been tested, and most of this set is laddered, which would dilute it. Testable on the dated rungs (MAXJ, SMAX, DMAX, MMAX) against their reset months. 3F D-27 bears on it without closing it: in simulation a ladder's results stay close to one contract's on average and differ by a couple of points in single years. | No |
 | ~~3F-O-06~~ | ~~Whether LADM stays in the registry with no snapshots.~~ **Closed: it stays.** Dropping it would make the site answer "LADM is not one of the funds followed here", which is false — it is followed, and it is too new. Those are different facts and the site already has separate views for them. Inception 2026-06-26 gives it a thirteen-week window around late September 2026, at which point it starts producing files on its own. | — |
 
 Those six are closed. Every one was render-time or cosmetic, and every
