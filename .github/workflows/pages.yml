@@ -42,82 +42,33 @@ jobs:
 
       - run: npm ci
 
-      - name: Vendored modules are still verbatim (SF-17)
-        run: npm run check:vendored
-
-      - name: The notebook is not stale (3F D-05)
-        run: npm run check:notebook
-
-      - name: Typecheck
-        run: npm run build
-
-      - name: Test
+      - name: Typecheck and test the site
         run: |
+          npm run typecheck
           npm test
-          python3 -m unittest discover notebook/test
 
-      - name: The archive index is not stale
-        run: npm run check:index
+      - name: The paper matches its results
+        run: npm run check:paper
 
-      - name: Validate the archive
-        run: npm run validate:data
-
-      - name: Validate the reports
-        run: npm run validate:reports
-
-      - name: Selected reports (3F D-25)
-        run: |
-          python3 -m unittest discover analysis/gain_exposure_2026-11-23/test
-          npm run check:studies
-          npm run validate:studies
-
-      # Every number in the paper comes from results.json, so the committed text
-      # must be what the templates give. The formulas are tested on their own.
-      - name: The research paper is current, and its formulas hold (3F D-27)
+      - name: The formulas hold
         run: |
           python3 -m pip install numpy pandas scipy
-          python3 -m unittest discover research/hold_to_term/test
-          npm run check:paper
-
-      - name: The OBSERVER Folder is current and checks out (3F D-21)
-        run: |
-          python3 -m pip install pyyaml
-          npm run check:observer
-          npm run validate:observer
+          npm run test:research
 
       - name: Build the site
-        run: npm run build --workspace @third-floor/web
+        run: npm run build
 
-      - name: Publish the paper
-        run: cp -R paper packages/web/dist/paper
-
-      - name: Publish the archive alongside the site
-        run: cp -R data packages/web/dist/data
-
-      - name: Publish the OBSERVER Folder and its download
+      # Checked on what ships, not on the sources it was built from.
+      - name: No external origin in the built site
         run: |
-          cp -R OBSERVER packages/web/dist/OBSERVER
-          python3 scripts/build_observer.py --zip packages/web/dist/third_floor_observer.zip
-
-      # 3F D-02 amends INV-6 in scope rather than dropping it. Third Floor's
-      # page must read its own committed archive, so a bare ban on `fetch` would
-      # ban the architecture. What is still forbidden is any external origin —
-      # the reader-facing promise INV-6 actually protects.
-      #
-      # Checked on the artifact that ships, not on the sources it was built from.
-      - name: No external origin in the built site (INV-6, as amended by 3F D-02)
-        run: |
-          cd packages/web/dist
+          cd site/dist
 
           if grep -oE 'url\([^)]*\)' styles.css | grep -qv '^url(data:'; then
-            echo "::error::the stylesheet references something that is not a data: URI (SF-18)"
+            echo "::error::the stylesheet references something that is not a data: URI"
             exit 1
           fi
 
-          # The SVG namespace is the one exception, and only as that exact
-          # string: createElementNS takes it as a name and never fetches it
-          # (3F D-25, the first charts on the site).
-          if grep -ohE 'https?://[^"'"'"'`) ]*' styles.css main.js | grep -vxF 'http://www.w3.org/2000/svg' | grep -q .; then
+          if grep -ohE 'https?://[^"'"'"'`) ]*' styles.css main.js | grep -q .; then
             echo "::error::the bundle references an external origin"
             exit 1
           fi
@@ -131,7 +82,7 @@ jobs:
           # fetch() is allowed, but only with a relative argument. A scheme or a
           # protocol-relative '//' would reach off this origin.
           if grep -oE "fetch\(\s*[\`'\"][^\`'\"]*" main.js | grep -qE "fetch\(\s*[\`'\"](https?:|//)"; then
-            echo "::error::the bundle fetches an absolute URL; only same-origin reads are allowed (3F D-02)"
+            echo "::error::the bundle fetches an absolute URL; only same-origin reads are allowed"
             exit 1
           fi
 
@@ -139,9 +90,9 @@ jobs:
 
       - name: No secret in the artifact
         run: |
-          cd packages/web/dist
+          cd site/dist
           if grep -rniE 'api[_-]?key|secret[_-]?key|bearer |authorization:' \
-               --exclude-dir=data --exclude='*.zip' . ; then
+               . ; then
             echo "::error::something that looks like a credential is in the built site"
             exit 1
           fi
@@ -150,7 +101,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: packages/web/dist
+          path: site/dist
 
   deploy:
     needs: build

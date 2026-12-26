@@ -3,7 +3,7 @@
 
 An investor who buys a one-year buffer ETF on its first day knows two things. If the index falls by less than the buffer over the year, the loss is covered. If the index rises past the cap, the rest of the gain goes to someone else. Neither statement is about next Tuesday. Both are about the last day of the term.
 
-This paper started from a registered investment adviser’s remark that these funds are built to be held until their duration, the way a bond is held to maturity. The earlier work on this site measured how the funds moved from day to day. That is a fair question, but it is not the question the contract answers. A bond that trades at 94 halfway through its life has not broken its promise.
+This paper started from a registered investment adviser’s remark that these funds are built to be held until their duration, the way a bond is held to maturity. Our earlier work on these funds measured how they moved from day to day. That is a fair question, but it is not the question the contract answers. A bond that trades at 94 halfway through its life has not broken its promise.
 
 ## The questions
 

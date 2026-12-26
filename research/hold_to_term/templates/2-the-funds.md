@@ -1,6 +1,6 @@
 # 2. The funds and their terms
 
-The site follows {{count all}} funds. We read the terms of each one from its SEC filing where the filing states them. The bond comparison suits some much better than others.
+We study {{count all}} funds. We read the terms of each one from its SEC filing where the filing states them. The bond comparison suits some much better than others.
 
 {{structure_table}}
 

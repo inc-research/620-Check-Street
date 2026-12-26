@@ -1,42 +1,16 @@
 node_modules/
 dist/
-*.tsbuildinfo
-
-# Local tool settings. Ignored here rather than only in a personal global
-# ignore file, so a clone is protected on someone else's machine too.
-.claude/settings.local.json
-
-# Read-only handover tree from Second Floor. Vendored modules are committed
-# under packages/ with provenance headers (SF-17); this tree is not built,
-# tested or deployed, and is not part of this repository's history.
-#
-# It also carries eighteen real issuer downloads under examples/, which are
-# data and not repository content (FF D-31) — a second reason not to track it.
-floor_foundations/
-
-# Python bytecode and notebook scratch.
 __pycache__/
 *.py[cod]
-.ipynb_checkpoints/
+.claude/settings.local.json
 
-# Scratch output from a local run. The snapshots that matter are moved into
-# data/ by scripts/ingest-snapshots.mjs; what is left here is a working copy.
-build/
+# The study's fetched market data. Prices are not republished.
+research/hold_to_term/cache/
 
-# Run packages produced by the notebook. The snapshots they carry are committed
-# under data/ by scripts/ingest-snapshots.mjs; the zip itself is a transport
-# format and is not history.
-*.zip
-
-# Work kept beside the project and outside its history. Holds intraday volume bars
-# that cannot be pulled again, so it is not disposable.
+# Kept beside the project on the owner's machine and never committed: work that
+# cannot be fetched again, a handover tree from an earlier project, and API keys.
 OUT_OF_GIT/
-
-# API keys. The FRED key is read from Colab secrets or the FRED_API_KEY
-# environment variable; a local key file must never be committed (3F D-23).
+floor_foundations/
 fred_opendoors.txt
 *.key
 secrets/
-
-# The hold-to-term study's fetched market data (3F D-27). Prices are not republished.
-research/hold_to_term/cache/

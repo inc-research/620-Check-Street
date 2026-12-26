@@ -1,38 +1,21 @@
 {
-  "name": "third-floor",
-  "version": "0.1.0",
+  "name": "620-check-street",
+  "version": "1.1.0",
   "private": true,
-  "description": "Semibeta readings for Options-Integrated ETFs. Computed monthly in a notebook, served as a static archive.",
+  "description": "A research paper on what the insurance inside buffer ETFs is worth when held to term, and the site that presents it.",
   "license": "MIT",
-  "workspaces": [
-    "packages/core",
-    "packages/copy",
-    "packages/web"
-  ],
+  "type": "module",
   "engines": {
     "node": ">=22.18.0"
   },
   "scripts": {
-    "build": "tsc --build",
-    "typecheck": "tsc --build --force",
-    "test": "npm run test --workspaces --if-present",
-    "check:vendored": "node scripts/check-vendored.mjs",
-    "check:notebook": "python3 scripts/build-notebook.py --check",
-    "build:notebook": "python3 scripts/build-notebook.py",
-    "ingest": "node scripts/ingest-snapshots.mjs",
-    "validate:data": "node scripts/validate-snapshots.mjs",
-    "validate:reports": "node scripts/validate-reports.mjs",
-    "validate:fees": "node scripts/validate-fees.mjs",
-    "build:index": "node scripts/build-index.mjs",
-    "check:index": "node scripts/build-index.mjs --check",
-    "check:registry": "node scripts/lint-registry.mjs",
-    "build:observer": "npm run build && python3 scripts/build_observer.py",
-    "check:observer": "python3 scripts/build_observer.py --check",
-    "validate:observer": "python3 scripts/validate_observer.py OBSERVER/ --quiet && python3 OBSERVER/references/replicate.py",
+    "typecheck": "tsc -p site",
+    "test": "node --test --experimental-strip-types \"site/test/*.test.ts\"",
+    "build": "node site/build.mjs",
+    "serve": "node site/serve.mjs",
     "build:paper": "python3 research/hold_to_term/build_paper.py",
     "check:paper": "python3 research/hold_to_term/build_paper.py --check",
-    "validate:studies": "node scripts/validate-studies.mjs",
-    "check:studies": "python3 analysis/gain_exposure_2026-11-23/export.py --check"
+    "test:research": "python3 -m unittest discover research/hold_to_term/test"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

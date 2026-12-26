@@ -1,5 +1,5 @@
 {
- "version": "1.0",
+ "version": "1.1",
  "date": "2026-12-26",
  "about": "A research paper on the insurance inside options-based ETFs: how often it pays, what it costs, and what changes when the fund is held to the end of its term.",
  "topics": ["buffer ETFs", "option pricing", "insurance", "market history"],
@@ -52,6 +52,10 @@
   "2021-06-30": "Inflation and rapid rate rises"
  },
  "revisions": [
+  {"version": "1.1", "date": "2026-12-26", "title": "The paper on its own", "changes": [
+   "The monthly fund reports, their archive and the older studies are removed. They remain in the repository’s history.",
+   "Each fund’s fee now comes with a link to the filing it was read from, in fees.json beside the analysis.",
+   "No result changed. The study was rerun and every number came out the same."]},
   {"version": "1.0", "date": "2026-12-26", "title": "First version", "changes": [
    "The site becomes a research paper. The monthly fund reports move under their own tab and are otherwise unchanged.",
    "Reads the terms of all 31 funds and the caps of seven of them from SEC filings.",

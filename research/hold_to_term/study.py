@@ -276,9 +276,9 @@ def price_list(m: Market, atm: float, skew: float, w: dict) -> list[dict]:
     """
     day = min(m.vix3.index[-1], m.index.index[-1])
     out = []
+    fees = json.loads((HERE / "fees.json").read_text())  # each fund's latest fee table, and its filing
     for f in json.loads((HERE / "terms.json").read_text()):
-        paid = sorted((HERE.parents[1] / "data" / "_fees" / f["ticker"]).glob("*.json"))[-1]
-        row = {**f, "fund_fee": _find(json.loads(paid.read_text()), "net")}
+        row = {**f, "fund_fee": fees[f["ticker"]]["net"]}
         if f["index"] == "S&P 500" and f["attach"] is not None:
             t = f["months"] / 12
             i = m.inputs(day, t)
@@ -292,19 +292,6 @@ def price_list(m: Market, atm: float, skew: float, w: dict) -> list[dict]:
                 row[f"back_{y}"] = float(pay.mean() / (p * math.exp(i["r"] * t)))
         out.append(row)
     return out
-
-
-def _find(node, key):
-    if isinstance(node, dict):
-        if key in node:
-            return node[key]
-        node = list(node.values())
-    if isinstance(node, list):
-        for v in node:
-            got = _find(v, key)
-            if got is not None:
-                return got
-    return None
 
 
 # --- 3. what the matured contracts did --------------------------------------------------
