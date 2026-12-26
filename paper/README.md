@@ -3,7 +3,7 @@
 
 **Pricing the insurance inside options-based ETFs that are held to term**
 
-620 Check Street · Working paper, version 1.0 · 26 December 2026
+620 Check Street · Working paper, version 1.1 · 26 December 2026
 
 ## Abstract
 

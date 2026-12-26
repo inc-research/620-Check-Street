@@ -12,17 +12,23 @@ from __future__ import annotations
 import html
 import json
 import re
-import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "notebook"))
-from thirdfloor.fees import http_get  # noqa: E402
+from edgar import http_get
 
-FUNDS = ["MAXJ", "SMAX", "DMAX", "MMAX", "SQMX", "DHDG", "FHDG"]
+HERE = Path(__file__).resolve().parent
+# Each fund's series number at the SEC.
+SERIES = {
+    "MAXJ": "S000085271",
+    "SMAX": "S000085272",
+    "DMAX": "S000085273",
+    "MMAX": "S000085270",
+    "SQMX": "S000089322",
+    "DHDG": "S000088336",
+    "FHDG": "S000088334",
+}
 ISHARES = {"MAXJ", "SMAX", "DMAX", "MMAX"}
 DAY = r"([A-Z][a-z]+\.? \d{1,2}, 20\d\d)"
 
@@ -100,9 +106,7 @@ def text_of(base: str) -> tuple[str, str] | None:
 
 
 def main() -> None:
-    registry = json.loads((ROOT / "tickers.json").read_text())["tickers"]
-    series = {t["ticker"]: t["sec_series_id"] for t in registry if t["ticker"] in FUNDS}
-    todo = filings(series)
+    todo = filings(SERIES)
     rows: dict[tuple[str, str], dict] = {}
     # Three at a time, each throttled: well inside the SEC's ten a second.
     with ThreadPoolExecutor(3) as pool:

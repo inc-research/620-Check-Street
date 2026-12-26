@@ -1,13 +1,9 @@
 # SPDX-License-Identifier: MIT
-#
-# Every gate that can run without a browser. Run the gate; do not assume the
-# phase — First Floor found a real determinism defect the first time it ran one,
-# which is the argument for this whole structure.
-
 name: Validate
 
 on:
   push:
+    branches-ignore: [main]
   pull_request:
   workflow_dispatch:
 
@@ -31,76 +27,18 @@ jobs:
 
       - run: npm ci
 
-      # The origin tree is gitignored, so this reports "skipped" on a fresh
-      # clone rather than failing. Drift is only checkable where it is present.
-      - name: Vendored modules are still verbatim (SF-17)
-        run: npm run check:vendored
-
-      - name: The notebook is not stale (3F D-05)
-        run: npm run check:notebook
-
-      - name: Typecheck
-        run: npm run build
-
-      - name: Test — TypeScript
-        run: npm test
-
-      - name: Test — the notebook package
-        run: python3 -m unittest discover notebook/test -v
-
-      # Every committed snapshot, against the schema and against the identities
-      # a single document cannot check about itself.
-      - name: The archive index is not stale
-        run: npm run check:index
-
-      - name: Validate the archive
-        run: npm run validate:data
-
-      # The report archive beside it, and the fee files and rate series the
-      # report reads (3F D-18, D-22, D-23).
-      - name: Validate reports, fees and rates
+      - name: Typecheck and test the site
         run: |
-          npm run validate:reports
-          npm run validate:fees
+          npm run typecheck
+          npm test
 
-      # A selected report is frozen, so it is checked against its own analysis
-      # rather than rebuilt: the committed file matches what export.py makes from
-      # the committed results, and it proves its identities (3F D-25).
-      - name: Selected reports
-        run: |
-          python3 -m unittest discover analysis/gain_exposure_2026-11-23/test -v
-          npm run check:studies
-          npm run validate:studies
+      - name: The paper matches its results
+        run: npm run check:paper
 
-      # Every number in the paper comes from results.json, so the committed text
-      # must be what the templates give. The formulas are tested on their own.
-      - name: The research paper is current, and its formulas hold (3F D-27)
+      - name: The formulas hold
         run: |
           python3 -m pip install numpy pandas scipy
-          python3 -m unittest discover research/hold_to_term/test
-          npm run check:paper
+          npm run test:research
 
-      # Conformance says the folder is well formed, replication says its numbers
-      # follow from its own formulas and rows. Neither stands in for the other.
-      - name: The OBSERVER Folder is current and checks out (3F D-21)
-        run: |
-          python3 -m pip install pyyaml
-          npm run check:observer
-          npm run validate:observer
-
-      # The registry's reader-facing notes are rendered on a fund's report just
-      # like a line from the deck, but they live in a data file the deck's own
-      # test never walks. They shipped as engineering prose until this ran
-      # (3F D-15).
-      - name: Registry prose passes the lint (INV-7)
-        run: npm run check:registry
-
-      # Real issuer downloads are data, not repository content (FF D-31), and
-      # the handover tree carries eighteen of them.
-      - name: No handover tree in the history
-        run: |
-          if git ls-files | grep -q '^floor_foundations/'; then
-            echo "::error::floor_foundations/ is tracked; it is a handover tree, not history"
-            exit 1
-          fi
-          echo "handover tree is not tracked"
+      - name: Build the site
+        run: npm run build

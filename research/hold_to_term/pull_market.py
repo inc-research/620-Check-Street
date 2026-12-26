@@ -3,7 +3,7 @@
 
     python3 research/hold_to_term/pull_market.py
 
-Daily prices come from Yahoo and are not republished here (3F D-21). What the
+Daily prices come from Yahoo and are not republished here. What the
 study works out from them is. Rates, volatility indexes and recession months
 come from FRED.
 """
@@ -17,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 CACHE = Path(__file__).resolve().parent / "cache"
-AGENT = "Mozilla/5.0 (compatible; third-floor/0.1)"
+AGENT = "Mozilla/5.0 (compatible; 620-check-street/1.1)"
 PRICES = ["^GSPC", "^SP500TR", "SPY", "MAXJ", "SMAX", "DMAX", "MMAX", "SQMX", "DHDG", "FHDG", "BUFR", "BUFD"]
 # FRED drops requests that carry an agent it does not know; the library default is accepted.
 FRED_AGENT = "Python-urllib/3"

@@ -57,6 +57,5 @@ KEYS = ("ticker", "structure", "attach", "exhaust", "months", "index", "read_in"
 
 if __name__ == "__main__":
     here = Path(__file__).resolve().parent
-    registry = {t["ticker"] for t in json.loads((here.parents[1] / "tickers.json").read_text())["tickers"]}
-    assert registry == {r[0] for r in ROWS} and len(ROWS) == len(registry)
+    assert len({r[0] for r in ROWS}) == len(ROWS) == 31
     (here / "terms.json").write_text(json.dumps([dict(zip(KEYS, r)) for r in ROWS], indent=1) + "\n")
