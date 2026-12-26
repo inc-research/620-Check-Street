@@ -71,6 +71,14 @@ jobs:
           npm run check:studies
           npm run validate:studies
 
+      # Every number in the paper comes from results.json, so the committed text
+      # must be what the templates give. The formulas are tested on their own.
+      - name: The research paper is current, and its formulas hold (3F D-27)
+        run: |
+          python3 -m pip install numpy pandas scipy
+          python3 -m unittest discover research/hold_to_term/test
+          npm run check:paper
+
       - name: The OBSERVER Folder is current and checks out (3F D-21)
         run: |
           python3 -m pip install pyyaml
@@ -79,6 +87,9 @@ jobs:
 
       - name: Build the site
         run: npm run build --workspace @third-floor/web
+
+      - name: Publish the paper
+        run: cp -R paper packages/web/dist/paper
 
       - name: Publish the archive alongside the site
         run: cp -R data packages/web/dist/data
